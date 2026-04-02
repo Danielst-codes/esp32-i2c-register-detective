@@ -120,7 +120,8 @@ Monitor serie (si quieres depurar):
 platformio device monitor -b 115200
 ```
 ## Esquema electrico 
-![alt text](<Captura desde 2026-04-02 18-54-46.png>)
+<img width="939" height="489" alt="esquema_electrico" src="https://github.com/user-attachments/assets/fe434f60-616c-4208-bfc8-d00982358521" />
+
 
 ## Estrategias de Debugging
 
