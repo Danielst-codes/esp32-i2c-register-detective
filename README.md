@@ -102,6 +102,9 @@ Esto permite lecturas de longitud variable sin salirte del limite de comandos.
 	 - muestra X/Y/Z en LCD,
 	 - maneja timeout y errores de bus.
 
+START → WRITE(SLA+W) → WRITE(REG_ADDR) → RESTART → WRITE(SLA+R) → READ(n-1,ACK) → READ(1,NACK) → STOP
+ ↑       COMD0            COMD1-2         COMD3      COMD4          COMD5              COMD6           COMD7
+
 ## Build y carga
 
 Con PlatformIO:
@@ -116,6 +119,29 @@ Monitor serie (si quieres depurar):
 ```bash
 platformio device monitor -b 115200
 ```
+## Esquema electrico 
+![alt text](<Captura desde 2026-04-02 18-54-46.png>)
+
+## Estrategias de Debugging
+
+Durante el desarrollo sin acceso directo a Serial Monitor en el simulador, se uso un **LED en GPIO 2** como indicador visual del estado:
+
+- LED **encendido** (HIGH): lectura I2C exitosa, datos validos
+- LED **apagado** (LOW): error en transaccion I2C o timeout en BUS_BUSY
+
+Esto permitio validar en tiempo real si el periferico estaba funcionando sin necesidad de output serial:
+
+```cpp
+const int ledPin = 2;
+
+if (datos != NULL) {
+    digitalWrite(ledPin, HIGH);  // Exito
+} else {
+    digitalWrite(ledPin, LOW);   // Error
+}
+```
+
+Este enfoque es practico en embebidos cuando no tienes visibilidad de consola y demuestra como improvisar herramientas de debugging con recursos limitados.
 
 ## Lo que demuestra este proyecto
 
@@ -123,10 +149,9 @@ platformio device monitor -b 115200
 - Depuracion de sincronizacion hardware/software.
 - Entendimiento practico del protocolo I2C (ACK/NACK, START/RESTART/STOP).
 - Resolucion de bugs reales de integracion (bus, comandos, conversion de datos).
+- Pensamiento creativo en debugging: usar componentes disponibles (LED) como herramientas diagnosticas.
 
 ## Mejoras futuras
 
-- Anadir diagrama del flujo I2C en el README.
-- Publicar capturas de Wokwi y monitor serie.
 - Separar driver I2C en modulo propio (`i2c_driver.c/.h`) para reutilizacion.
 - Anadir timeout mas robusto con contador temporal basado en micros().
