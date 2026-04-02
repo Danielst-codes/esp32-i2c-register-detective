@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "Daniel S.",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp32", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu", "top": 234.22, "left": 2.32, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 115,
+      "left": 300,
+      "attrs": { "pins": "i2c", "address": "0x27" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 80.75,
+      "left": 124.8,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 10, "left": 180, "attrs": { "color": "red" } }
+  ],
+  "connections": [
+    [ "esp32:GND.1", "imu:GND", "black", [] ],
+    [ "esp32:3V3", "imu:VCC", "red", [] ],
+    [ "esp32:21", "imu:SDA", "green", [] ],
+    [ "esp32:22", "imu:SCL", "blue", [] ],
+    [ "esp32:GND.1", "lcd1:GND", "black", [] ],
+    [ "esp32:3V3", "lcd1:VCC", "red", [] ],
+    [ "esp32:21", "lcd1:SDA", "green", [] ],
+    [ "esp32:22", "lcd1:SCL", "blue", [] ],
+    [ "esp32:D2", "r1:1", "purple", [] ],
+    [ "r1:2", "led1:A", "purple", [] ],
+    [ "led1:C", "esp32:GND.3", "black", [] ],
+    [ "led1:C", "esp32:GND.1", "black", [ "v0" ] ],
+    [ "imu:SDA", "lcd1:SDA", "green", [ "v0" ] ],
+    [ "imu:SCL", "lcd1:SCL", "blue", [ "v0" ] ],
+    [ "imu:SDA", "esp32:D21", "green", [ "v0" ] ],
+    [ "imu:SCL", "esp32:D22", "blue", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

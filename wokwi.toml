@@ -1,0 +1,19 @@
+[wokwi]
+version = 1
+firmware = '.pio/build/esp32dev/firmware.bin'
+elf = '.pio/build/esp32dev/firmware.elf'
+
+[[parts]]
+id = 'esp'
+part = 'wokwi-esp32-devkit-v1'
+env = 'esp32dev'
+
+[[parts]]
+id = 'i2c'
+part = 'wokwi-i2c-scanner'
+
+[[parts]]
+id = 'lcd'
+part = 'wokwi-lcd1602'
+pins = ["SDA", "SCL"]
+addr = 0x27
